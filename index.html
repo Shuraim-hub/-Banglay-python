@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পাইথন শিখি 🐍 — বাংলায় প্রোগ্রামিং</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F172A;
+    --card: #1E293B;
+    --card2: #263348;
+    --indigo: #6366F1;
+    --violet: #818CF8;
+    --cyan: #22D3EE;
+    --green: #10B981;
+    --yellow: #F59E0B;
+    --red: #F87171;
+    --white: #F8FAFC;
+    --muted: #94A3B8;
+    --border: #334155;
+    --sidebar-w: 280px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Hind Siliguri', 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    width: var(--sidebar-w);
+    min-height: 100vh;
+    background: #080F1E;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0; top: 0;
+    z-index: 100;
+    transition: transform 0.3s ease;
+  }
+  .sidebar-logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-logo h1 {
+    font-size: 22px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--cyan), var(--indigo));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.3;
+  }
+  .sidebar-logo p { font-size: 11px; color: var(--muted); margin-top: 4px; font-family: 'Inter'; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  .progress-bar-wrap { padding: 12px 20px; border-bottom: 1px solid var(--border); }
+  .progress-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .progress-track { background: var(--border); border-radius: 99px; height: 4px; }
+  .progress-fill { height: 4px; border-radius: 99px; background: linear-gradient(90deg, var(--indigo), var(--cyan)); transition: width 0.5s ease; }
+
+  nav { flex: 1; overflow-y: auto; padding: 12px 12px 20px; }
+  nav::-webkit-scrollbar { width: 4px; }
+  nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .nav-section-title {
+    font-size: 10px; font-family: 'Inter'; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    padding: 12px 8px 6px;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 10px;
+    cursor: pointer; transition: all 0.2s; margin-bottom: 2px;
+    font-size: 14px; color: #CBD5E1;
+  }
+  .nav-item:hover { background: var(--card); color: var(--white); }
+  .nav-item.active { background: linear-gradient(135deg, rgba(99,102,241,0.3), rgba(34,211,238,0.15)); color: var(--white); border: 1px solid rgba(99,102,241,0.4); }
+  .nav-item.done .nav-icon { background: var(--green) !important; }
+  .nav-icon {
+    width: 28px; height: 28px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+    background: var(--card2);
+  }
+  .nav-item.active .nav-icon { background: var(--indigo); }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    position: sticky; top: 0; z-index: 90;
+    background: rgba(15,23,42,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .menu-btn { display: none; background: none; border: none; color: var(--white); font-size: 22px; cursor: pointer; }
+  .topbar-title { font-size: 16px; font-weight: 600; }
+  .topbar-badge {
+    margin-left: auto; display: flex; gap: 8px; align-items: center;
+  }
+  .badge { padding: 4px 12px; border-radius: 99px; font-size: 12px; font-family: 'Inter'; font-weight: 500; }
+  .badge-indigo { background: rgba(99,102,241,0.2); color: var(--violet); border: 1px solid rgba(99,102,241,0.3); }
+  .badge-cyan { background: rgba(34,211,238,0.15); color: var(--cyan); border: 1px solid rgba(34,211,238,0.3); }
+
+  /* LESSON AREA */
+  .lesson-area { flex: 1; padding: 36px 32px 60px; max-width: 900px; width: 100%; }
+
+  .lesson-header { margin-bottom: 28px; }
+  .lesson-eyebrow { font-size: 12px; font-family: 'Inter'; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); margin-bottom: 8px; }
+  .lesson-title { font-size: 32px; font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
+  .lesson-subtitle { font-size: 16px; color: var(--muted); line-height: 1.6; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 16px; font-weight: 600; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-title-icon { font-size: 18px; }
+  .card p { font-size: 15px; line-height: 1.8; color: #CBD5E1; margin-bottom: 12px; }
+  .card p:last-child { margin-bottom: 0; }
+  .highlight { color: var(--cyan); font-weight: 600; }
+  .highlight-yellow { color: var(--yellow); font-weight: 600; }
+  .highlight-green { color: var(--green); font-weight: 600; }
+
+  /* INFO BOX */
+  .info-box {
+    background: rgba(99,102,241,0.08);
+    border: 1px solid rgba(99,102,241,0.25);
+    border-left: 3px solid var(--indigo);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: #CBD5E1;
+    line-height: 1.8;
+  }
+  .tip-box {
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.25);
+    border-left: 3px solid var(--green);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: #CBD5E1;
+    line-height: 1.8;
+  }
+  .warn-box {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-left: 3px solid var(--yellow);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: #CBD5E1;
+    line-height: 1.8;
+  }
+
+  /* CODE BLOCK (static) */
+  .code-block {
+    background: #0A1220;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+  .code-block-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px;
+    background: #111827;
+    border-bottom: 1px solid var(--border);
+    font-family: 'Inter'; font-size: 12px; color: var(--muted);
+  }
+  .code-dots { display: flex; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-red { background: #EF4444; } .dot-yellow { background: #F59E0B; } .dot-green { background: #10B981; }
+  .code-block pre { padding: 18px 20px; font-family: 'Fira Code', monospace; font-size: 14px; line-height: 1.7; overflow-x: auto; }
+  .code-block pre::-webkit-scrollbar { height: 4px; }
+  .code-block pre::-webkit-scrollbar-thumb { background: var(--border); }
+  .kw { color: #C792EA; } /* keyword */
+  .fn { color: #82AAFF; } /* function */
+  .str { color: #C3E88D; } /* string */
+  .num { color: #F78C6C; } /* number */
+  .cm { color: #546E7A; font-style: italic; } /* comment */
+  .op { color: var(--cyan); } /* operator */
+  .var { color: #EEFFFF; }
+
+  /* INTERACTIVE PLAYGROUND */
+  .playground {
+    background: #0A1220;
+    border: 1px solid rgba(99,102,241,0.4);
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 20px 0;
+    box-shadow: 0 0 40px rgba(99,102,241,0.1);
+  }
+  .playground-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 18px;
+    background: linear-gradient(90deg, rgba(99,102,241,0.2), rgba(34,211,238,0.1));
+    border-bottom: 1px solid rgba(99,102,241,0.3);
+  }
+  .playground-title { font-size: 13px; font-family: 'Inter'; font-weight: 600; color: var(--violet); display: flex; align-items: center; gap: 8px; }
+  .playground-title::before { content: '⚡'; }
+  .run-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 18px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--indigo), var(--cyan));
+    border: none; color: var(--white); font-size: 13px;
+    font-family: 'Inter'; font-weight: 600; cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .run-btn:hover { opacity: 0.88; }
+  .run-btn:active { transform: scale(0.97); }
+  .run-btn.loading { opacity: 0.6; pointer-events: none; }
+
+  .playground-editor {
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 680px) { .playground-editor { grid-template-columns: 1fr; } }
+  
+  .editor-pane {
+    padding: 0;
+    border-right: 1px solid rgba(99,102,241,0.2);
+    position: relative;
+  }
+  .pane-label {
+    padding: 8px 16px; font-size: 11px; font-family: 'Inter';
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); border-bottom: 1px solid var(--border);
+    background: rgba(0,0,0,0.3);
+  }
+  .code-textarea {
+    width: 100%; min-height: 160px;
+    background: transparent;
+    border: none; outline: none; resize: vertical;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px; color: #EEFFFF; line-height: 1.7;
+    padding: 16px 18px;
+    tab-size: 4;
+  }
+  .output-pane { background: rgba(0,0,0,0.3); }
+  .output-content {
+    padding: 16px 18px; min-height: 160px;
+    font-family: 'Fira Code', monospace; font-size: 13px;
+    line-height: 1.7; color: #A5F3FC;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .output-content.error { color: var(--red); }
+  .output-content.empty { color: var(--muted); font-style: italic; }
+  .output-loading { color: var(--violet); }
+
+  /* CONCEPT GRID */
+  .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  @media (max-width: 600px) { .concept-grid { grid-template-columns: 1fr; } }
+  .concept-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .concept-card:hover { border-color: var(--indigo); transform: translateY(-2px); }
+  .concept-icon { font-size: 24px; margin-bottom: 8px; }
+  .concept-name { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .concept-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* QUIZ */
+  .quiz-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin: 20px 0; }
+  .quiz-question { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-option {
+    padding: 12px 18px; border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card2); cursor: pointer;
+    font-size: 14px; transition: all 0.2s;
+    font-family: 'Hind Siliguri', sans-serif;
+  }
+  .quiz-option:hover { border-color: var(--indigo); background: rgba(99,102,241,0.1); }
+  .quiz-option.correct { border-color: var(--green); background: rgba(16,185,129,0.15); color: var(--green); }
+  .quiz-option.wrong { border-color: var(--red); background: rgba(248,113,113,0.1); color: var(--red); }
+  .quiz-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 10px; font-size: 14px; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: rgba(16,185,129,0.15); border: 1px solid var(--green); color: var(--green); }
+  .quiz-feedback.wrong { background: rgba(248,113,113,0.1); border: 1px solid var(--red); color: var(--red); }
+
+  /* NAV BUTTONS */
+  .nav-btns { display: flex; gap: 12px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .btn-prev {
+    padding: 12px 24px; border-radius: 10px;
+    border: 1px solid var(--border); background: none;
+    color: var(--white); font-size: 14px; cursor: pointer;
+    font-family: 'Hind Siliguri', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-prev:hover { border-color: var(--violet); color: var(--violet); }
+  .btn-next {
+    padding: 12px 28px; border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, var(--indigo), #4F46E5);
+    color: var(--white); font-size: 14px; cursor: pointer;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-weight: 600; transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(99,102,241,0.3);
+  }
+  .btn-next:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(99,102,241,0.45); }
+
+  /* OVERLAY */
+  #sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 99; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    :root { --sidebar-w: 0px; }
+    #sidebar { transform: translateX(-280px); width: 280px; }
+    #sidebar.open { transform: translateX(0); }
+    #sidebar-overlay.open { display: block; }
+    #main { margin-left: 0; }
+    .menu-btn { display: block; }
+    .lesson-area { padding: 20px 16px 40px; }
+    .topbar { padding: 14px 16px; }
+    .lesson-title { font-size: 24px; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  /* GLOW */
+  .glow-indigo { text-shadow: 0 0 20px rgba(99,102,241,0.5); }
+  
+  /* TAG */
+  .tag {
+    display: inline-block; padding: 2px 10px; border-radius: 99px;
+    font-size: 12px; font-family: 'Inter'; font-weight: 500;
+    background: rgba(34,211,238,0.12); color: var(--cyan);
+    border: 1px solid rgba(34,211,238,0.25); margin: 2px;
+  }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  /* WELCOME screen */
+  .welcome-hero {
+    text-align: center; padding: 48px 20px;
+  }
+  .snake-emoji { font-size: 80px; display: block; margin-bottom: 16px; animation: float 3s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .welcome-hero h2 { font-size: 38px; font-weight: 700; background: linear-gradient(135deg, var(--cyan), var(--violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px; }
+  .welcome-hero p { font-size: 17px; color: var(--muted); line-height: 1.7; max-width: 480px; margin: 0 auto 28px; }
+  .start-btn {
+    padding: 14px 36px; font-size: 16px; font-weight: 700;
+    border: none; border-radius: 12px; cursor: pointer;
+    font-family: 'Hind Siliguri', sans-serif; color: var(--white);
+    background: linear-gradient(135deg, var(--indigo), var(--cyan));
+    box-shadow: 0 8px 30px rgba(99,102,241,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .start-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(99,102,241,0.55); }
+
+  /* TYPE TABLE */
+  .type-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+  .type-table th { padding: 10px 14px; text-align: left; background: rgba(99,102,241,0.15); color: var(--violet); border-bottom: 1px solid var(--border); font-weight: 600; }
+  .type-table td { padding: 10px 14px; border-bottom: 1px solid rgba(51,65,85,0.6); color: #CBD5E1; }
+  .type-table tr:last-child td { border-bottom: none; }
+  .type-table code { font-family: 'Fira Code'; font-size: 13px; color: var(--cyan); background: rgba(34,211,238,0.1); padding: 2px 7px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <h1>🐍 পাইথন শিখি</h1>
+    <p>বাংলায় প্রোগ্রামিং — Beginner</p>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-label">
+      <span>অগ্রগতি</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+  <nav>
+    <div class="nav-section-title">শুরু করি</div>
+    <div class="nav-item active" onclick="showLesson(0)" id="nav-0">
+      <div class="nav-icon">🏠</div> পরিচিতি
+    </div>
+    <div class="nav-item" onclick="showLesson(1)" id="nav-1">
+      <div class="nav-icon">🖨️</div> প্রিন্ট করা
+    </div>
+    <div class="nav-item" onclick="showLesson(2)" id="nav-2">
+      <div class="nav-icon">📦</div> ভেরিয়েবল
+    </div>
+    <div class="nav-item" onclick="showLesson(3)" id="nav-3">
+      <div class="nav-icon">🔢</div> ডেটা টাইপ
+    </div>
+    <div class="nav-section-title" style="margin-top:8px">মধ্যবর্তী</div>
+    <div class="nav-item" onclick="showLesson(4)" id="nav-4">
+      <div class="nav-icon">➕</div> গণনা করা
+    </div>
+    <div class="nav-item" onclick="showLesson(5)" id="nav-5">
+      <div class="nav-icon">❓</div> শর্ত (if/else)
+    </div>
+    <div class="nav-item" onclick="showLesson(6)" id="nav-6">
+      <div class="nav-icon">🔄</div> লুপ
+    </div>
+    <div class="nav-item" onclick="showLesson(7)" id="nav-7">
+      <div class="nav-icon">📋</div> লিস্ট
+    </div>
+    <div class="nav-section-title" style="margin-top:8px">ফাংশন</div>
+    <div class="nav-item" onclick="showLesson(8)" id="nav-8">
+      <div class="nav-icon">⚙️</div> ফাংশন তৈরি
+    </div>
+    <div class="nav-item" onclick="showLesson(9)" id="nav-9">
+      <div class="nav-icon">🎓</div> প্রজেক্ট
+    </div>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="topbar">
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    <span class="lesson-title" id="topbar-title" style="font-size:15px">পাইথন শিখি</span>
+    <div class="topbar-badge">
+      <span class="badge badge-indigo" id="lesson-counter">পাঠ ১/১০</span>
+      <span class="badge badge-cyan">বাংলা</span>
+    </div>
+  </div>
+
+  <div class="lesson-area" id="lesson-area">
+    <!-- Lessons are rendered here by JS -->
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+//  LESSON DATA
+// ─────────────────────────────────────────────
+const lessons = [
+  // 0 — WELCOME
+  {
+    title: "পাইথন-এ স্বাগতম! 🎉",
+    eyebrow: "পরিচিতি",
+    subtitle: "বাংলায় প্রোগ্রামিং শেখার সহজ পথ — কোনো পূর্ব অভিজ্ঞতা দরকার নেই।",
+    content: `welcome`
+  },
+  // 1 — PRINT
+  {
+    title: "প্রথম কোড: print()",
+    eyebrow: "পাঠ ১",
+    subtitle: "কম্পিউটারকে কথা বলানো — print() দিয়ে আমরা স্ক্রিনে যেকোনো কিছু দেখাতে পারি।",
+    content: `print`
+  },
+  // 2 — VARIABLE
+  {
+    title: "ভেরিয়েবল — তথ্য রাখার বাক্স",
+    eyebrow: "পাঠ ২",
+    subtitle: "ভেরিয়েবল হলো এক ধরনের নামযুক্ত বাক্স যেখানে আমরা তথ্য সংরক্ষণ করি।",
+    content: `variable`
+  },
+  // 3 — DATA TYPES
+  {
+    title: "ডেটা টাইপ — তথ্যের ধরন",
+    eyebrow: "পাঠ ৩",
+    subtitle: "পাইথনে বিভিন্ন ধরনের তথ্য থাকে — সংখ্যা, লেখা, সত্য/মিথ্যা।",
+    content: `datatypes`
+  },
+  // 4 — ARITHMETIC
+  {
+    title: "গণিত ও হিসাব-নিকাশ",
+    eyebrow: "পাঠ ৪",
+    subtitle: "পাইথন দিয়ে যোগ, বিয়োগ, গুণ, ভাগ সহ সব ধরনের গণনা করা যায়।",
+    content: `arithmetic`
+  },
+  // 5 — IF/ELSE
+  {
+    title: "শর্তমূলক সিদ্ধান্ত — if / else",
+    eyebrow: "পাঠ ৫",
+    subtitle: "যদি... তাহলে... নইলে... — এভাবে কম্পিউটার সিদ্ধান্ত নিতে পারে।",
+    content: `ifelse`
+  },
+  // 6 — LOOPS
+  {
+    title: "লুপ — বারবার কাজ করা",
+    eyebrow: "পাঠ ৬",
+    subtitle: "একই কাজ বারবার করার জন্য লুপ ব্যবহার করি। for ও while লুপ শিখব।",
+    content: `loops`
+  },
+  // 7 — LIST
+  {
+    title: "লিস্ট — অনেক তথ্য একসাথে",
+    eyebrow: "পাঠ ৭",
+    subtitle: "একাধিক তথ্য একটি ভেরিয়েবলে রাখার জন্য লিস্ট ব্যবহার করি।",
+    content: `lists`
+  },
+  // 8 — FUNCTIONS
+  {
+    title: "ফাংশন — নিজের কোড বানানো",
+    eyebrow: "পাঠ ৮",
+    subtitle: "বারবার ব্যবহারযোগ্য কোড ব্লক তৈরি করতে ফাংশন ব্যবহার করি।",
+    content: `functions`
+  },
+  // 9 — PROJECT
+  {
+    title: "চূড়ান্ত প্রজেক্ট 🏆",
+    eyebrow: "পাঠ ৯",
+    subtitle: "সব কিছু একসাথে ব্যবহার করে একটি সম্পূর্ণ প্রোগ্রাম তৈরি করি।",
+    content: `project`
+  }
+];
+
+let currentLesson = 0;
+const doneSet = new Set();
+
+// ─────────────────────────────────────────────
+//  SIDEBAR TOGGLE
+// ─────────────────────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('open');
+}
+
+// ─────────────────────────────────────────────
+//  PROGRESS
+// ─────────────────────────────────────────────
+function updateProgress() {
+  const pct = Math.round((doneSet.size / lessons.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+// ─────────────────────────────────────────────
+//  RENDER ENGINE
+// ─────────────────────────────────────────────
+function showLesson(idx) {
+  currentLesson = idx;
+  closeSidebar();
+
+  // nav highlight
+  document.querySelectorAll('.nav-item').forEach((el, i) => {
+    el.classList.toggle('active', i === idx);
+  });
+
+  // topbar
+  const l = lessons[idx];
+  document.getElementById('topbar-title').textContent = l.title;
+  document.getElementById('lesson-counter').textContent = `পাঠ ${idx + 1}/${lessons.length}`;
+
+  const area = document.getElementById('lesson-area');
+  area.innerHTML = buildLesson(l, idx);
+  area.scrollTop = 0;
+  window.scrollTo(0, 0);
+
+  doneSet.add(idx);
+  document.getElementById(`nav-${idx}`).classList.add('done');
+  updateProgress();
+}
+
+function buildLesson(l, idx) {
+  const header = `
+    <div class="lesson-header">
+      <div class="lesson-eyebrow">${l.eyebrow}</div>
+      <h2 class="lesson-title">${l.title}</h2>
+      <p class="lesson-subtitle">${l.subtitle}</p>
+    </div>`;
+
+  let body = '';
+  switch (l.content) {
+    case 'welcome': body = welcomeContent(); break;
+    case 'print':   body = printContent(); break;
+    case 'variable':body = variableContent(); break;
+    case 'datatypes': body = datatypesContent(); break;
+    case 'arithmetic': body = arithmeticContent(); break;
+    case 'ifelse': body = ifelseContent(); break;
+    case 'loops': body = loopsContent(); break;
+    case 'lists': body = listsContent(); break;
+    case 'functions': body = functionsContent(); break;
+    case 'project': body = projectContent(); break;
+  }
+
+  const navBtns = `
+    <div class="nav-btns">
+      ${idx > 0 ? `<button class="btn-prev" onclick="showLesson(${idx-1})">← আগের পাঠ</button>` : ''}
+      ${idx < lessons.length-1 ? `<button class="btn-next" onclick="showLesson(${idx+1})">পরের পাঠ →</button>` : '<button class="btn-next" onclick="showLesson(0)">🏠 শুরুতে যাই</button>'}
+    </div>`;
+
+  return header + body + navBtns;
+}
+
+// ─────────────────────────────────────────────
+//  PLAYGROUND (AI-POWERED via Anthropic API)
+// ─────────────────────────────────────────────
+function playground(id, defaultCode, instructions = '') {
+  return `
+  <div class="playground" id="pg-${id}">
+    <div class="playground-header">
+      <span class="playground-title">লাইভ কোড এডিটর</span>
+      <button class="run-btn" onclick="runCode('${id}')">▶ রান করো</button>
+    </div>
+    <div class="playground-editor">
+      <div class="editor-pane">
+        <div class="pane-label">📝 কোড লিখুন (Python)</div>
+        <textarea class="code-textarea" id="code-${id}" spellcheck="false">${defaultCode}</textarea>
+      </div>
+      <div class="output-pane">
+        <div class="pane-label">💬 আউটপুট</div>
+        <div class="output-content empty" id="out-${id}">▶ রান করুন আউটপুট দেখতে…</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+async function runCode(id) {
+  const code = document.getElementById(`code-${id}`).value;
+  const outEl = document.getElementById(`out-${id}`);
+  const btn = document.querySelector(`#pg-${id} .run-btn`);
+
+  outEl.className = 'output-content output-loading';
+  outEl.textContent = '⏳ কোড চালানো হচ্ছে…';
+  btn.classList.add('loading');
+  btn.textContent = '⏳ লোড হচ্ছে…';
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        messages: [{
+          role: 'user',
+          content: `You are a Python code executor for a beginner learning app. Execute this Python code and return ONLY the output (what print() would show). If there is an error, start your response with "ত্রুটি: " and explain the error briefly in Bangla. Never add explanation unless it is an error. Never use markdown. Just raw output text.\n\nCode:\n${code}`
+        }]
+      })
+    });
+
+    const data = await resp.json();
+    const result = data.content?.[0]?.text || '';
+    const isError = result.startsWith('ত্রুটি:') || result.toLowerCase().startsWith('error');
+    outEl.className = 'output-content' + (isError ? ' error' : '');
+    outEl.textContent = result || '(কোনো আউটপুট নেই)';
+  } catch (e) {
+    outEl.className = 'output-content error';
+    outEl.textContent = 'ত্রুটি: সংযোগে সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।';
+  }
+
+  btn.classList.remove('loading');
+  btn.textContent = '▶ রান করো';
+}
+
+// ─────────────────────────────────────────────
+//  QUIZ
+// ─────────────────────────────────────────────
+function quiz(id, question, options, correctIdx, explanation) {
+  const opts = options.map((o, i) => `<div class="quiz-option" onclick="answerQuiz('${id}',${i},${correctIdx},'${btoa(encodeURIComponent(explanation))}')">${o}</div>`).join('');
+  return `
+  <div class="quiz-card" id="quiz-${id}">
+    <div class="card-title">🧠 প্রশ্ন যাচাই</div>
+    <div class="quiz-question">${question}</div>
+    <div class="quiz-options" id="qopts-${id}">${opts}</div>
+    <div class="quiz-feedback" id="qfb-${id}"></div>
+  </div>`;
+}
+
+function answerQuiz(id, chosen, correct, expB64) {
+  const opts = document.querySelectorAll(`#qopts-${id} .quiz-option`);
+  opts.forEach(o => o.style.pointerEvents = 'none');
+  opts[chosen].classList.add(chosen === correct ? 'correct' : 'wrong');
+  if (chosen !== correct) opts[correct].classList.add('correct');
+  const fb = document.getElementById(`qfb-${id}`);
+  const exp = decodeURIComponent(atob(expB64));
+  fb.className = `quiz-feedback show ${chosen === correct ? 'correct' : 'wrong'}`;
+  fb.textContent = (chosen === correct ? '✅ সঠিক! ' : '❌ ভুল। ') + exp;
+}
+
+// ─────────────────────────────────────────────
+//  LESSON CONTENTS
+// ─────────────────────────────────────────────
+function welcomeContent() {
+  return `
+  <div class="welcome-hero">
+    <span class="snake-emoji">🐍</span>
+    <h2>পাইথন শিখি!</h2>
+    <p>কোনো প্রোগ্রামিং অভিজ্ঞতা ছাড়াই শিখুন — সম্পূর্ণ বাংলায়, সহজ ভাষায়।</p>
+    <button class="start-btn" onclick="showLesson(1)">শুরু করো →</button>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="concept-icon">🐍</div>
+      <div class="concept-name">পাইথন কী?</div>
+      <div class="concept-desc">পাইথন একটি সহজ ও শক্তিশালী প্রোগ্রামিং ভাষা। ১৯৯১ সালে Guido van Rossum তৈরি করেন।</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">🌍</div>
+      <div class="concept-name">কেন পাইথন?</div>
+      <div class="concept-desc">Google, NASA, YouTube — সবাই পাইথন ব্যবহার করে। AI, ওয়েবসাইট, গেম — সব কিছুতে।</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">📚</div>
+      <div class="concept-name">১০টি পাঠ</div>
+      <div class="concept-desc">ধাপে ধাপে শিখব — প্রিন্ট, ভেরিয়েবল, শর্ত, লুপ, ফাংশন এবং প্রজেক্ট।</div>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">⚡</div>
+      <div class="concept-name">লাইভ কোডিং</div>
+      <div class="concept-desc">প্রতিটি পাঠে কোড নিজে লিখে রান করতে পারবে — AI দিয়ে তাৎক্ষণিক ফলাফল দেখবে।</div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    💡 <strong>টিপস:</strong> প্রতিটি পাঠে কোড এডিটরে নিজে কোড পরিবর্তন করে দেখো — এভাবে শেখা সবচেয়ে ভালো হয়!
+  </div>`;
+}
+
+function printContent() {
+  return `
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">🖨️</span> print() কী?</div>
+    <p>পাইথনে <span class="highlight">print()</span> হলো প্রথম ফাংশন যা আমরা শিখি। এটি দিয়ে স্ক্রিনে যেকোনো লেখা বা সংখ্যা দেখানো যায়।</p>
+    <p>যখনই তুমি কম্পিউটারকে কিছু দেখাতে চাও, তখন <span class="highlight">print()</span> ব্যবহার করো।</p>
+    <div class="info-box">📌 নিয়ম: print() এর ভেতরে লেখা হলে — উদ্ধৃতি চিহ্ন (<code>"..."</code>) দিতে হবে। সংখ্যা হলে সরাসরি লেখা যায়।</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">📖</span> উদাহরণ দেখো</div>
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+        <span>example.py</span>
+      </div>
+      <pre><span class="cm"># স্বাগতম বার্তা দেখাও</span>
+<span class="fn">print</span>(<span class="str">"আমার নাম পাইথন!"</span>)
+
+<span class="cm"># সংখ্যা প্রিন্ট করো</span>
+<span class="fn">print</span>(<span class="num">2024</span>)
+
+<span class="cm"># একাধিক জিনিস একসাথে</span>
+<span class="fn">print</span>(<span class="str">"বয়স:"</span>, <span class="num">18</span>)
+
+<span class="cm"># খালি লাইন</span>
+<span class="fn">print</span>()</pre>
+    </div>
+    <div class="tip-box">✅ <strong>মনে রাখো:</strong> <code>#</code> দিয়ে শুরু হওয়া লাইন হলো <em>মন্তব্য (comment)</em> — কম্পিউটার এটি পড়ে না, শুধু মানুষের পড়ার জন্য।</div>
+  </div>
+
+  ${playground('print1',
+`# নিজে চেষ্টা করো!
+print("আমার নাম রাহেল")
+print("আমি পাইথন শিখছি")
+print("বয়স:", 15)
+print("প্রিয় রঙ:", "নীল")`)}
+
+  ${quiz('q-print', 'স্ক্রিনে "হ্যালো বাংলাদেশ" দেখাতে কোন কোডটি সঠিক?',
+    ['print হ্যালো বাংলাদেশ', 'print("হ্যালো বাংলাদেশ")', 'Print("হ্যালো বাংলাদেশ")', 'echo "হ্যালো বাংলাদেশ"'],
+    1, 'print() — ছোট হাতে লিখতে হবে এবং লেখা উদ্ধৃতিতে ("...") রাখতে হবে।')}`;
+}
+
+function variableContent() {
+  return `
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">📦</span> ভেরিয়েবল কী?</div>
+    <p>ভেরিয়েবল হলো একটি <span class="highlight">নামযুক্ত বাক্স</span> যেখানে তথ্য রাখা যায়। যেমন — তুমি <code>naam = "রিমা"</code> লিখলে, <code>naam</code> হলো বাক্সের নাম এবং <code>"রিমা"</code> হলো তার ভেতরের জিনিস।</p>
+    <p>পরে সেই নাম ব্যবহার করে বাক্সের ভেতরের জিনিস বের করা যায়।</p>
+    <div class="warn-box">⚠️ নামের নিয়ম: বাংলা অক্ষর নয় — ইংরেজি অক্ষর, সংখ্যা বা আন্ডারস্কোর (_) ব্যবহার করতে হবে। নাম সংখ্যা দিয়ে শুরু করা যাবে না।</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">📖</span> ভেরিয়েবল ব্যবহার</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><span>variable.py</span></div>
+      <pre><span class="cm"># ভেরিয়েবল তৈরি করা</span>
+<span class="var">naam</span> <span class="op">=</span> <span class="str">"রাহেল করিম"</span>
+<span class="var">boyos</span> <span class="op">=</span> <span class="num">16</span>
+<span class="var">shohorer_naam</span> <span class="op">=</span> <span class="str">"ঢাকা"</span>
+
+<span class="cm"># ভেরিয়েবল ব্যবহার করা</span>
+<span class="fn">print</span>(<span class="str">"নাম:"</span>, <span class="var">naam</span>)
+<span class="fn">print</span>(<span class="str">"বয়স:"</span>, <span class="var">boyos</span>)
+<span class="fn">print</span>(<span class="str">"শহর:"</span>, <span class="var">shohorer_naam</span>)
+
+<span class="cm"># মান পরিবর্তন করা</span>
+<span class="var">boyos</span> <span class="op">=</span> <span class="num">17</span>  <span class="cm"># নতুন মান</span>
+<span class="fn">print</span>(<span class="str">"নতুন বয়স:"</span>, <span class="var">boyos</span>)</pre>
+    </div>
+  </div>
+
+  ${playground('var1',
+`# নিজের তথ্য দিয়ে ভেরিয়েবল বানাও
+naam = "তোমার নাম"
+boyos = 15
+priya_rang = "নীল"
+priya_khana = "ভাত"
+
+print("আমার নাম:", naam)
+print("বয়স:", boyos)
+print("প্রিয় রঙ:", priya_rang)
+print("প্রিয় খাবার:", priya_khana)`)}
+
+  ${quiz('q-var', 'নিচের কোনটি সঠিক ভেরিয়েবলের নাম?',
+    ['2naam', 'my naam', 'my_naam', 'naam!'],
+    2, 'আন্ডারস্কোর (_) ব্যবহার করা যায়। ফাঁকা জায়গা, বিশেষ চিহ্ন বা সংখ্যা দিয়ে শুরু করা যাবে না।')}`;
+}
+
+function datatypesContent() {
+  return `
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">🔢</span> ডেটা টাইপ কী?</div>
+    <p>পাইথনে প্রতিটি তথ্যের একটি <span class="highlight">টাইপ</span> থাকে। যেমন — ১৫ সংখ্যা, "রিমা" লেখা, True সত্য।</p>
+    <table class="type-table">
+      <tr><th>টাইপ</th><th>নাম</th><th>উদাহরণ</th><th>বিবরণ</th></tr>
+      <tr><td><code>int</code></td><td>পূর্ণ সংখ্যা</td><td><code>15, -3, 0</code></td><td>দশমিক ছাড়া সংখ্যা</td></tr>
+      <tr><td><code>float</code></td><td>দশমিক সংখ্যা</td><td><code>3.14, -0.5</code></td><td>দশমিকযুক্ত সংখ্যা</td></tr>
+      <tr><td><code>str</code></td><td>স্ট্রিং (লেখা)</td><td><code>"রিমা", 'ঢাকা'</code></td><td>যেকোনো লেখা</td></tr>
+      <tr><td><code>bool</code></td><td>বুলিয়ান</td><td><code>True, False</code></td><td>সত্য বা মিথ্যা</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">🔍</span> type() দিয়ে টাইপ জানো</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><span>types.py</span></div>
+      <pre><span class="var">x</span> <span class="op">=</span> <span class="num">42</span>           <span class="cm"># int</span>
+<span class="var">y</span> <span class="op">=</span> <span class="num">3.14</span>         <span class="cm"># float</span>
+<span class="var">z</span> <span class="op">=</span> <span class="str">"পাইথন"</span>     <span class="cm"># str</span>
+<span class="var">flag</span> <span class="op">=</span> <span class="kw">True</span>      <span class="cm"># bool</span>
+
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="var">x</span>))    <span class="cm"># &lt;class 'int'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="var">y</span>))    <span class="cm"># &lt;class 'float'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="var">z</span>))    <span class="cm"># &lt;class 'str'&gt;</span>
+<span class="fn">print</span>(<span class="fn">type</span>(<span class="var">flag</span>)) <span class="cm"># &lt;class 'bool'&gt;</span>
+
+<span class="cm"># str থেকে int-এ রূপান্তর</span>
+<span class="var">num_str</span> <span class="op">=</span> <span class="str">"25"</span>
+<span class="fn">print</span>(<span class="fn">int</span>(<span class="var">num_str</span>) <span class="op">+</span> <span class="num">5</span>)  <span class="cm"># 30</span></pre>
+    </div>
+  </div>
+
+  ${playground('dt1',
+`# বিভিন্ন ডেটা টাইপ দেখো
+naam = "ফারিহা"
+boyos = 17
+gpa = 4.75
+pass_kortese = True
+
+print("নাম:", naam, "- টাইপ:", type(naam))
+print("বয়স:", boyos, "- টাইপ:", type(boyos))
+print("GPA:", gpa, "- টাইপ:", type(gpa))
+print("পাস করছে?", pass_kortese, "- টাইপ:", type(pass_kortese))`)}
+
+  ${quiz('q-dt', '"বাংলাদেশ" লেখাটির ডেটা টাইপ কোনটি?',
+    ['int', 'float', 'str', 'bool'],
+    2, '"..." বা \'...\' দিয়ে ঘেরা যেকোনো লেখা হলো str (স্ট্রিং) টাইপ।')}`;
+}
+
+function arithmeticContent() {
+  return `
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">➕</span> পাইথনে গণিত</div>
+    <p>পাইথন একটি শক্তিশালী ক্যালকুলেটর! যোগ, বিয়োগ, গুণ, ভাগ — সব করা যায়।</p>
+    <div class="concept-grid">
+      <div class="concept-card"><div class="concept-icon">➕</div><div class="concept-name">যোগ: <code>+</code></div><div class="concept-desc">5 + 3 = 8</div></div>
+      <div class="concept-card"><div class="concept-icon">➖</div><div class="concept-name">বিয়োগ: <code>-</code></div><div class="concept-desc">10 - 4 = 6</div></div>
+      <div class="concept-card"><div class="concept-icon">✖️</div><div class="concept-name">গুণ: <code>*</code></div><div class="concept-desc">6 * 7 = 42</div></div>
+      <div class="concept-card"><div class="concept-icon">➗</div><div class="concept-name">ভাগ: <code>/</code></div><div class="concept-desc">15 / 4 = 3.75</div></div>
+      <div class="concept-card"><div class="concept-icon">🔢</div><div class="concept-name">পূর্ণ ভাগ: <code>//</code></div><div class="concept-desc">15 // 4 = 3</div></div>
+      <div class="concept-card"><div class="concept-icon">%</div><div class="concept-name">ভাগশেষ: <code>%</code></div><div class="concept-desc">15 % 4 = 3</div></div>
+      <div class="concept-card"><div class="concept-icon">🔺</div><div class="concept-name">ঘাত: <code>**</code></div><div class="concept-desc">2 ** 8 = 256</div></div>
+    </div>
+  </div>
+
+  ${playground('arith1',
+`# গণিত করে দেখো!
+a = 25
+b = 7
+
+print("যোগ:", a + b)
+print("বিয়োগ:", a - b)
+print("গুণ:", a * b)
+print("ভাগ:", a / b)
+print("পূর্ণ ভাগ:", a // b)
+print("ভাগশেষ:", a % b)
+print("ঘাত (2^10):", 2 ** 10)
+
+# বাস্তব উদাহরণ
+dam = 250  # টাকা
+discount = 50
+final = dam - discount
+print("চূড়ান্ত দাম:", final, "টাকা")`)}
+
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">🧮</span> স্ট্রিং যোগ করা</div>
+    <p>লেখা (str) যোগ করতেও <span class="highlight">+</span> ব্যবহার করা যায় — একে বলে <span class="highlight-yellow">concatenation</span>।</p>
+    <div class="code-block">
+      <div class="code-block-header"><div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><span>strings.py</span></div>
+      <pre><span class="var">name</span> <span class="op">=</span> <span class="str">"রাহেল"</span>
+<span class="fn">print</span>(<span class="str">"হ্যালো, "</span> <span class="op">+</span> <span class="var">name</span> <span class="op">+</span> <span class="str">"!"</span>)
+
+<span class="cm"># f-string — আধুনিক উপায়</span>
+<span class="var">boyos</span> <span class="op">=</span> <span class="num">16</span>
+<span class="fn">print</span>(<span class="str">f"আমার নাম {<span class="var">name</span>}, বয়স {<span class="var">boyos</span>}"</span>)</pre>
+    </div>
+    <div class="tip-box">✅ <strong>f-string</strong> ব্যবহার করো — অনেক সহজ ও পরিষ্কার। <code>f"..."</code> দিয়ে শুরু করো এবং ভেরিয়েবলকে <code>{}</code> এর ভেতরে রাখো।</div>
+  </div>
+
+  ${quiz('q-arith', '17 % 5 এর মান কত?',
+    ['3', '2', '3.4', '85'],
+    1, '17 ÷ 5 = 3 ভাগশেষ 2। তাই 17 % 5 = 2।')}`;
+}
+
+function ifelseContent() {
+  return `
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">❓</span> if / else কী?</div>
+    <p>বাস্তব জীবনে আমরা শর্তের উপর ভিত্তি করে সিদ্ধান্ত নিই। যেমন — <em>"যদি বৃষ্টি হয়, তাহলে ছাতা নেব, নইলে নেব না।"</em></p>
+    <p>পাইথনেও এভাবে সিদ্ধান্ত নেওয়া যায় <span class="highlight">if</span>, <span class="highlight">elif</span> এবং <span class="highlight">else</span> ব্যবহার করে।</p>
+    <div class="info-box">📌 <strong>গুরুত্বপূর্ণ:</strong> পাইথনে ব্লক বোঝাতে <em>ইন্ডেন্টেশন</em> (৪টি স্পেস) ব্যবহার করতে হয়। কোলন (<code>:</code>) দেওয়া বাধ্যতামূলক।</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">📖</span> কাঠামো ও উদাহরণ</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><span>condition.py</span></div>
+      <pre><span class="var">temperature</span> <span class="op">=</span> <span class="num">38</span>
+
+<span class="kw">if</span> <span class="var">temperature</span> <span class="op">>=</span> <span class="num">40</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"খুব গরম! বাইরে যেও না।"</span>)
+<span class="kw">elif</span> <span class="var">temperature</span> <span class="op">>=</span> <span class="num">30</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"গরম। পানি বেশি খাও।"</span>)
+<span class="kw">elif</span> <span class="var">temperature</span> <span class="op">>=</span> <span class="num">20</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"আবহাওয়া ভালো।"</span>)
+<span class="kw">else</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"ঠান্ডা! গরম কাপড় পরো।"</span>)
+
+<span class="cm"># তুলনা করার চিহ্ন:</span>
+<span class="cm"># ==  সমান কিনা</span>
+<span class="cm"># !=  অসমান কিনা</span>
+<span class="cm"># >   বড়, <   ছোট</span>
+<span class="cm"># >=  বড় বা সমান</span></pre>
+    </div>
+  </div>
+
+  ${playground('if1',
+`# পরীক্ষার ফলাফল নির্ধারণ করো
+number = 75
+
+if number >= 80:
+    print("গ্রেড: A+")
+elif number >= 70:
+    print("গ্রেড: A")
+elif number >= 60:
+    print("গ্রেড: A-")
+elif number >= 50:
+    print("গ্রেড: B")
+elif number >= 33:
+    print("গ্রেড: C — পাস")
+else:
+    print("গ্রেড: F — ফেল")`)}
+
+  ${quiz('q-if', 'পাইথনে "সমান" তুলনা করার চিহ্ন কোনটি?',
+    ['=', '===', '==', 'eq'],
+    2, '= হলো মান নির্ধারণ (assignment)। == হলো তুলনা (comparison) — দুটো == চিহ্ন।')}`;
+}
+
+function loopsContent() {
+  return `
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">🔄</span> লুপ কেন দরকার?</div>
+    <p>যদি ১০০ বার একই কাজ করতে হয়, তাহলে কি ১০০ লাইন কোড লিখব? না! লুপ ব্যবহার করলে একটি কোডেই কাজ হয়।</p>
+    <p>পাইথনে দুই ধরনের লুপ: <span class="highlight">for লুপ</span> (নির্দিষ্ট বার) এবং <span class="highlight">while লুপ</span> (শর্ত পূরণ না হওয়া পর্যন্ত)।</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">📖</span> for লুপ</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><span>for_loop.py</span></div>
+      <pre><span class="cm"># ১ থেকে ৫ পর্যন্ত প্রিন্ট করো</span>
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>)<span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">f"সংখ্যা: {<span class="var">i</span>}"</span>)
+
+<span class="cm"># range(start, stop, step)</span>
+<span class="cm"># জোড় সংখ্যা: 2, 4, 6, 8, 10</span>
+<span class="kw">for</span> <span class="var">n</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">2</span>, <span class="num">11</span>, <span class="num">2</span>)<span class="op">:</span>
+    <span class="fn">print</span>(<span class="var">n</span>, <span class="var">end</span><span class="op">=</span><span class="str">" "</span>)</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">📖</span> while লুপ</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><span>while_loop.py</span></div>
+      <pre><span class="cm"># কাউন্টডাউন</span>
+<span class="var">count</span> <span class="op">=</span> <span class="num">5</span>
+<span class="kw">while</span> <span class="var">count</span> <span class="op">></span> <span class="num">0</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">f"কাউন্টডাউন: {<span class="var">count</span>}"</span>)
+    <span class="var">count</span> <span class="op">=</span> <span class="var">count</span> <span class="op">-</span> <span class="num">1</span>
+<span class="fn">print</span>(<span class="str">"🚀 শুরু!"</span>)
+
+<span class="cm"># break দিয়ে লুপ বন্ধ করা</span>
+<span class="kw">for</span> <span class="var">i</span> <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>)<span class="op">:</span>
+    <span class="kw">if</span> <span class="var">i</span> <span class="op">==</span> <span class="num">5</span><span class="op">:</span>
+        <span class="kw">break</span>
+    <span class="fn">print</span>(<span class="var">i</span>)</pre>
+    </div>
+  </div>
+
+  ${playground('loop1',
+`# গুণের তালিকা বানাও
+table = 5
+print(f"--- {table} এর নামতা ---")
+
+for i in range(1, 11):
+    result = table * i
+    print(f"{table} x {i} = {result}")
+
+print("--- শেষ ---")`)}
+
+  ${quiz('q-loop', 'range(1, 5) কোন কোন সংখ্যা তৈরি করে?',
+    ['1, 2, 3, 4, 5', '1, 2, 3, 4', '0, 1, 2, 3, 4', '1, 2, 3, 4, 5, 6'],
+    1, 'range(start, stop) — start থেকে শুরু হয়, stop এর আগে পর্যন্ত যায়। stop নিজে আসে না।')}`;
+}
+
+function listsContent() {
+  return `
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">📋</span> লিস্ট কী?</div>
+    <p>লিস্ট হলো একটি <span class="highlight">সংগ্রহ</span> যেখানে একসাথে অনেক তথ্য রাখা যায়। যেমন — ক্লাসের সব ছাত্রের নাম একটি লিস্টে।</p>
+    <p>লিস্ট তৈরি করতে <span class="highlight">[]</span> ব্র্যাকেট ব্যবহার করি।</p>
+    <div class="info-box">📌 লিস্টের index ০ থেকে শুরু হয়। প্রথম উপাদানের index = 0, দ্বিতীয়টির = 1 এবং এভাবে চলতে থাকে।</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">📖</span> লিস্ট ব্যবহার</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><span>list.py</span></div>
+      <pre><span class="cm"># লিস্ট তৈরি</span>
+<span class="var">falfal</span> <span class="op">=</span> [<span class="str">"আম"</span>, <span class="str">"কলা"</span>, <span class="str">"আনারস"</span>, <span class="str">"জাম"</span>]
+
+<span class="cm"># উপাদান পড়া</span>
+<span class="fn">print</span>(<span class="var">falfal</span>[<span class="num">0</span>])   <span class="cm"># আম</span>
+<span class="fn">print</span>(<span class="var">falfal</span>[<span class="num">2</span>])   <span class="cm"># আনারস</span>
+<span class="fn">print</span>(<span class="var">falfal</span>[<span class="op">-</span><span class="num">1</span>])  <span class="cm"># শেষেরটা: জাম</span>
+
+<span class="cm"># নতুন উপাদান যোগ</span>
+<span class="var">falfal</span>.<span class="fn">append</span>(<span class="str">"লিচু"</span>)
+<span class="fn">print</span>(<span class="var">falfal</span>)
+
+<span class="cm"># লিস্টের দৈর্ঘ্য</span>
+<span class="fn">print</span>(<span class="str">"মোট ফল:"</span>, <span class="fn">len</span>(<span class="var">falfal</span>))
+
+<span class="cm"># লুপ দিয়ে সব দেখাও</span>
+<span class="kw">for</span> <span class="var">fol</span> <span class="kw">in</span> <span class="var">falfal</span><span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">f"🍎 {<span class="var">fol</span>}"</span>)</pre>
+    </div>
+  </div>
+
+  ${playground('list1',
+`# তোমার পছন্দের বিষয়গুলো লিস্টে রাখো
+subjects = ["গণিত", "বিজ্ঞান", "ইংরেজি", "বাংলা", "তথ্যপ্রযুক্তি"]
+
+print("আমার বিষয়গুলো:")
+for i, sub in enumerate(subjects):
+    print(f"  {i+1}. {sub}")
+
+print(f"\nমোট বিষয়: {len(subjects)}")
+
+# নতুন বিষয় যোগ করো
+subjects.append("ইতিহাস")
+print(f"\nনতুন বিষয় যোগ হলো। এখন মোট: {len(subjects)}")`)}
+
+  ${quiz('q-list', 'mylist = [10, 20, 30, 40] — mylist[2] এর মান কত?',
+    ['10', '20', '30', '40'],
+    2, 'index 0 = 10, index 1 = 20, index 2 = 30। তাই mylist[2] = 30।')}`;
+}
+
+function functionsContent() {
+  return `
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">⚙️</span> ফাংশন কী?</div>
+    <p>ফাংশন হলো একটি <span class="highlight">কোডের গুচ্ছ</span> যাকে একটি নাম দিয়ে বারবার ডাকা যায়। একই কাজ বারবার লেখা থেকে বাঁচায়।</p>
+    <p><span class="highlight">def</span> কীওয়ার্ড দিয়ে ফাংশন তৈরি করতে হয়।</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">📖</span> ফাংশন তৈরি ও ব্যবহার</div>
+    <div class="code-block">
+      <div class="code-block-header"><div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div><span>function.py</span></div>
+      <pre><span class="cm"># সাধারণ ফাংশন</span>
+<span class="kw">def</span> <span class="fn">salam_dao</span>()<span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">"আস্সালামু আলাইকুম!"</span>)
+
+<span class="fn">salam_dao</span>()  <span class="cm"># ডাকো</span>
+
+<span class="cm"># প্যারামিটার সহ ফাংশন</span>
+<span class="kw">def</span> <span class="fn">salam_dao_naam</span>(<span class="var">naam</span>)<span class="op">:</span>
+    <span class="fn">print</span>(<span class="str">f"হ্যালো, {<span class="var">naam</span>}! কেমন আছো?"</span>)
+
+<span class="fn">salam_dao_naam</span>(<span class="str">"রিমা"</span>)
+<span class="fn">salam_dao_naam</span>(<span class="str">"করিম"</span>)
+
+<span class="cm"># return সহ ফাংশন</span>
+<span class="kw">def</span> <span class="fn">yog_koro</span>(<span class="var">a</span>, <span class="var">b</span>)<span class="op">:</span>
+    <span class="kw">return</span> <span class="var">a</span> <span class="op">+</span> <span class="var">b</span>
+
+<span class="var">result</span> <span class="op">=</span> <span class="fn">yog_koro</span>(<span class="num">15</span>, <span class="num">27</span>)
+<span class="fn">print</span>(<span class="str">"যোগফল:"</span>, <span class="var">result</span>)</pre>
+    </div>
+    <div class="tip-box">✅ <strong>return</strong> দিয়ে ফাংশন থেকে মান ফেরত পাঠানো যায় — যা অন্য জায়গায় ব্যবহার করা যায়।</div>
+  </div>
+
+  ${playground('fn1',
+`# BMI ক্যালকুলেটর ফাংশন
+def bmi_calculate(weight_kg, height_m):
+    bmi = weight_kg / (height_m ** 2)
+    return round(bmi, 2)
+
+def bmi_result(bmi):
+    if bmi < 18.5:
+        return "কম ওজন"
+    elif bmi < 25:
+        return "স্বাস্থ্যকর"
+    elif bmi < 30:
+        return "বেশি ওজন"
+    else:
+        return "স্থূলতা"
+
+# হিসাব করো
+my_bmi = bmi_calculate(60, 1.70)
+print(f"BMI: {my_bmi}")
+print(f"ফলাফল: {bmi_result(my_bmi)}")`)}
+
+  ${quiz('q-fn', 'def কীওয়ার্ড কোন কাজে ব্যবহার হয়?',
+    ['ভেরিয়েবল তৈরিতে', 'লুপ চালাতে', 'ফাংশন তৈরিতে', 'শর্ত দিতে'],
+    2, 'def (define) কীওয়ার্ড দিয়ে পাইথনে ফাংশন সংজ্ঞায়িত করা হয়।')}`;
+}
+
+function projectContent() {
+  return `
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">🏆</span> চূড়ান্ত প্রজেক্ট: সহজ ক্যালকুলেটর</div>
+    <p>এত দিনের শেখা সব একসাথে — ভেরিয়েবল, শর্ত, লুপ, লিস্ট, ফাংশন — ব্যবহার করে একটি সম্পূর্ণ প্রোগ্রাম তৈরি করব।</p>
+    <p>নিচের প্রজেক্টটি রান করো এবং কোড পড়ে বোঝার চেষ্টা করো।</p>
+  </div>
+
+  ${playground('proj1',
+`# ───────────────────────────────────────────
+# 🎓 চূড়ান্ত প্রজেক্ট: স্কুল রিপোর্ট কার্ড
+# ───────────────────────────────────────────
+
+def grade_ber_karo(number):
+    if number >= 80:
+        return "A+ (চমৎকার!)"
+    elif number >= 70:
+        return "A"
+    elif number >= 60:
+        return "A-"
+    elif number >= 50:
+        return "B"
+    elif number >= 33:
+        return "C (পাস)"
+    else:
+        return "F (ফেল)"
+
+def report_card_banao(naam, subject_marks):
+    print("=" * 40)
+    print(f"   📋 রিপোর্ট কার্ড: {naam}")
+    print("=" * 40)
+
+    total = 0
+    for subject, mark in subject_marks.items():
+        grade = grade_ber_karo(mark)
+        print(f"  {subject:12s}: {mark:3d} — {grade}")
+        total += mark
+
+    average = total / len(subject_marks)
+    print("-" * 40)
+    print(f"  মোট নম্বর   : {total}")
+    print(f"  গড় নম্বর   : {average:.1f}")
+    print(f"  সামগ্রিক গ্রেড: {grade_ber_karo(average)}")
+    print("=" * 40)
+
+# ছাত্রের তথ্য
+student_name = "ফারিহা আক্তার"
+marks = {
+    "বাংলা":      78,
+    "ইংরেজি":    82,
+    "গণিত":       90,
+    "বিজ্ঞান":    75,
+    "আইসিটি":     88
+}
+
+report_card_banao(student_name, marks)
+print("\\n🎉 অভিনন্দন! তুমি পাইথন শিখেছো!")`)}
+
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">🎯</span> পরবর্তী ধাপ</div>
+    <p>অভিনন্দন! তুমি পাইথনের মূল বিষয়গুলো শিখে ফেলেছো। এখন পরবর্তী ধাপে যেতে পারো:</p>
+    <div class="concept-grid">
+      <div class="concept-card"><div class="concept-icon">🗄️</div><div class="concept-name">Dictionary</div><div class="concept-desc">key-value জোড়া দিয়ে তথ্য সংরক্ষণ।</div></div>
+      <div class="concept-card"><div class="concept-icon">🎭</div><div class="concept-name">OOP</div><div class="concept-desc">Object-Oriented Programming — class ও object।</div></div>
+      <div class="concept-card"><div class="concept-icon">📁</div><div class="concept-name">ফাইল পড়া</div><div class="concept-desc">ফাইল থেকে তথ্য পড়া ও লেখা।</div></div>
+      <div class="concept-card"><div class="concept-icon">🤖</div><div class="concept-name">AI & ML</div><div class="concept-desc">কৃত্রিম বুদ্ধিমত্তা শেখার পথ।</div></div>
+    </div>
+    <div class="tip-box">🌟 <strong>প্র্যাকটিস করো!</strong> প্রতিদিন একটু একটু কোড লিখলে দ্রুত শেখা যায়। ভুল হলে ভয় পেয়ো না — ভুল থেকেই শেখা হয়!</div>
+  </div>
+
+  <div class="info-box">
+    🏅 <strong>তুমি সফলভাবে সম্পন্ন করেছো:</strong><br><br>
+    <span class="tag">✅ print()</span>
+    <span class="tag">✅ ভেরিয়েবল</span>
+    <span class="tag">✅ ডেটা টাইপ</span>
+    <span class="tag">✅ গণিত</span>
+    <span class="tag">✅ if/else</span>
+    <span class="tag">✅ for লুপ</span>
+    <span class="tag">✅ while লুপ</span>
+    <span class="tag">✅ লিস্ট</span>
+    <span class="tag">✅ ফাংশন</span>
+    <span class="tag">✅ প্রজেক্ট</span>
+  </div>`;
+}
+
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+showLesson(0);
+</script>
+</body>
+</html>
