@@ -1,0 +1,31 @@
+{
+  "name": "banglay-python",
+  "version": "1.0.0",
+  "description": "Learn Python in Bengali - Interactive Python tutorial in Bangla",
+  "type": "module",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "test": "echo \"No tests specified\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shuraim-hub/-Banglay-python.git"
+  },
+  "keywords": [
+    "python",
+    "bengali",
+    "bangla",
+    "tutorial",
+    "learning"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Shuraim-hub/-Banglay-python/issues"
+  },
+  "homepage": "https://github.com/Shuraim-hub/-Banglay-python#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
